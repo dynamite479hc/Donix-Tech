@@ -35,10 +35,4 @@ function render(){show();if(location.hash==='#store'){document.getElementById('s
 q.oninput=()=>{term=q.value.trim();if(location.hash!=='#store'){const v=q.value;location.hash='store';setTimeout(()=>{q.value=v;term=v.trim();list()})}else list()};
 addEventListener('hashchange',()=>{term='';if(location.hash==='#store'){document.getElementById('sort').value=sort;list()}badge()});
 D.store[2]='Open';CATALOGUE=PRODUCTS;render();
-if(SUPABASE_URL)fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,price,category,image_url&active=eq.true',{headers:{apikey:SUPABASE_ANON_KEY}}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d.length){PRODUCTS=CATALOGUE=d;render()}}).catch(()=>{});t('who'),'Location: '+f.get('where'),f.get('ref')?'Payment ref: '+f.get('ref'):''].filter(Boolean).join('\n');
-window.open(`https://wa.me/${f.get('to')}?text=${encodeURIComponent(msg)}`,'_blank','noopener')});
-function render(){show();if(location.hash==='#store'){document.getElementById('sort').value=sort;list()}badge()}
-q.oninput=()=>{term=q.value.trim();if(location.hash!=='#store'){const v=q.value;location.hash='store';setTimeout(()=>{q.value=v;term=v.trim();list()})}else list()};
-addEventListener('hashchange',()=>{term='';if(location.hash==='#store'){document.getElementById('sort').value=sort;list()}badge()});
-D.store[2]='Open';CATALOGUE=PRODUCTS;render();
 if(SUPABASE_URL)fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,price,category,image_url&active=eq.true',{headers:{apikey:SUPABASE_ANON_KEY}}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d.length){PRODUCTS=CATALOGUE=d;render()}}).catch(()=>{});
