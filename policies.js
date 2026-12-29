@@ -5,7 +5,7 @@ const page=(title,parts)=>()=>`<div class="box policy"><h2>${title}</h2><p>Last 
 pages.privacy=page('Privacy Policy',[
 ['What we collect','When you order or message us: your name, phone number, town or delivery details, what you want to buy and any payment reference you give.'],
 ['How we use it','To confirm and deliver your order, check payment, answer questions and keep the records the law requires. We do not sell your information.'],
-['Where it goes','Order and chat messages are sent through WhatsApp, under WhatsApp’s own terms. Your cart is saved in your browser. Our site uses service providers for hosting (Vercel), the product database (Supabase) and fonts (Google), which may receive technical details such as your IP address. Delivery details are shared with whoever delivers your order.'],
+['Where it goes','Your order is saved in our database and sent to us through WhatsApp. Order and chat messages are handled under WhatsApp’s own terms. Your cart is saved in your browser. Our site uses service providers for hosting (Vercel), the product database (Supabase) and fonts (Google), which may receive technical details such as your IP address. Delivery details are shared with whoever delivers your order.'],
 ['How long we keep it','Only as long as needed for your order, warranty and legal records.'],
 ['Your rights','You may ask to see, correct or delete your information, or object to how we use it, including under Zimbabwe’s Cyber and Data Protection Act.']]);
 pages.shipping=page('Shipping',[
