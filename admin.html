@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{font:14px Outfit,system-ui,sans-serif;background:#f6f7f9;color:#0d172b}
-header{position:relative;background:#1c1e22 url(assets/admin/banner.jpg) center top/auto 240px no-repeat;color:#fff;height:295px}
+header{position:relative;color:#fff;height:295px;background:url(assets/admin/banner-art.svg) center top/auto 245px no-repeat,url(assets/admin/frame-left.svg) left top/auto 100% no-repeat,url(assets/admin/frame-right.svg) right top/auto 100% no-repeat,linear-gradient(90deg,#1c1e22,#24262b 50%,#1c1e22)}
 .hi{position:absolute;left:28px;top:20px;font-size:32px;line-height:1.2}.hi small{display:block;font-size:12px;opacity:.7}.hi em{display:block;font:44px 'Great Vibes',cursive}
 .who{position:absolute;right:24px;bottom:68px;background:#ffffff18;border:1px solid #ffffff30;border-radius:30px;padding:8px 18px}
 nav{position:absolute;bottom:0;left:16px;right:0;display:flex;gap:4px;overflow-x:auto}nav button{background:none;border:0;color:#d5ddeb;padding:13px 16px;border-radius:12px 12px 0 0;white-space:nowrap}nav [aria-current]{background:#f6f7f9;color:#0d172b;font-weight:600}
@@ -17,7 +17,7 @@ button,input,select{font:inherit;cursor:pointer}input,select{padding:9px 12px;bo
 .card img{width:100%;height:110px;object-fit:contain;margin-bottom:8px}.price{color:#d91430;font-size:18px;font-weight:600;display:block}.card small{color:#5b657a}.big{font-size:30px;display:block}
 dialog{margin:auto;border:0;border-radius:16px;padding:20px;width:min(420px,94vw)}dialog form{display:grid;gap:8px}
 #login{display:grid;gap:10px;max-width:320px;margin:24px auto}#msg{text-align:center;padding:8px}
-@media(max-width:800px){header{background-size:100% auto;background-position:center 110px}.who{display:none}}
+@media(max-width:1180px){header{background-size:auto 190px,auto 100%,auto 100%,auto;background-position:center 30px,left top,right top,0 0}.who{bottom:auto;top:16px}.who small,.who b{display:none}}@media(max-width:800px){header{background-size:min(100%,560px) auto,auto 100%,auto 100%,auto;background-position:center 130px,left top,right top,0 0}}
 </style></head><body>
 <header><div class="hi"><small id="date"></small><span id="greet"></span><em>Donix Admin.</em></div><div class="who" id="who" hidden><small>Operator</small><br><b>Donix Admin</b> · <button class="primary" id="out">Sign out</button></div><nav id="nav" hidden></nav></header>
 <p id="msg" role="status"></p>
