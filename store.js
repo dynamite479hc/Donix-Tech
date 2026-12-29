@@ -13,21 +13,29 @@ const total=()=>lines().reduce((t,l)=>t+l.p.price*l.n,0);
 const cartLink=nav.querySelector('[aria-label="Cart"]');cartLink.href='#cart';
 function badge(){cartLink.textContent='🛒 '+(lines().reduce((t,l)=>t+l.n,0)||'')}
 function setQty(id,n){if(n>0)cart[id]=Math.min(n,999);else delete cart[id];try{localStorage.setItem('donix-cart',JSON.stringify(cart))}catch(e){}badge()}
-const item=p=>`<article class="box item"><img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><div><b>${money(p.price)}</b><button data-add="${esc(p.id)}">Add to cart</button></div></article>`;
+const ctl=id=>cart[id]?`<span class="qty"><button data-step="-1" aria-label="One less">−</button><output>${cart[id]}</output><button data-step="1" aria-label="One more">+</button></span><button class="rm" data-step="0">Remove</button>`:'<button data-step="1">Add to cart</button>';
+const box=id=>`<span class="ctl" data-id="${esc(id)}">${ctl(id)}</span>`;
+const item=p=>`<article class="box item"><img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy"><small>${esc(p.category)}</small><h3>${esc(p.name)}</h3><div><b>${money(p.price)}</b>${box(p.id)}</div></article>`;
 function list(){const t=term.toLowerCase();let r=PRODUCTS.filter(p=>(cat==='All'||p.category===cat)&&(p.name+' '+p.category).toLowerCase().includes(t));
 if(sort)r=[...r].sort((a,b)=>(a.price-b.price)*sort);
 grid.innerHTML=r.map(item).join('')||'<p>No matches. Ask us on WhatsApp and we’ll check for you.</p>'}
 pages.store=()=>`<h2>DONIX Store</h2><p>Order online and confirm on WhatsApp. For bulk orders, add the items and ask for a quotation at checkout.</p>
 <div class="tools">${['All',...new Set(PRODUCTS.map(p=>p.category))].map(c=>`<button data-cat="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join('')}<select id="sort" aria-label="Sort"><option value="">Catalogue order</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select></div><div class="shop" id="grid"></div>`;
-pages.cart=()=>{const l=lines();return l.length?`<h2>Your cart</h2><div class="box rows">${l.map(({p,n})=>`<div><img src="${esc(p.image_url)}" alt=""><span>${esc(p.name)}<br>${money(p.price)}</span><input type="number" min="0" max="999" value="${n}" data-qty="${esc(p.id)}" aria-label="Quantity of ${esc(p.name)}"><b>${money(p.price*n)}</b></div>`).join('')}<div><span>Total (delivery not included)</span><b>${money(total())}</b></div></div>
+pages.cart=()=>{const l=lines();return l.length?`<h2>Your cart</h2><div class="box rows">${l.map(({p,n})=>`<div><img src="${esc(p.image_url)}" alt=""><span>${esc(p.name)}<br>${money(p.price)}</span>${box(p.id)}<b>${money(p.price*n)}</b></div>`).join('')}<div><span>Total (delivery not included)</span><b>${money(total())}</b></div></div>
 <form class="box order" id="order"><h3>Checkout</h3><input name="who" required placeholder="Your name"><input name="where" required placeholder="Town, and delivery or collection"><input name="ref" placeholder="Payment reference, if you have already paid"><label><input type="checkbox" name="bulk"> Ask for a bulk quotation</label><select name="to" aria-label="WhatsApp line">${WA.map(n=>`<option value="${n}">Send to +${n}</option>`).join('')}</select><button>Send order on WhatsApp</button><p>We confirm stock, delivery and payment with you before anything is final.</p></form>`:`<h2>Your cart is empty</h2>${btn('store','Browse the Store')}`};
-document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),c=e.target.closest('[data-cat]');
-if(a){setQty(a.dataset.add,(cart[a.dataset.add]||0)+1);a.textContent='Added ✓'}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-step]'),c=e.target.closest('[data-cat]');
+if(a){const w=a.closest('.ctl'),id=w.dataset.id,d=+a.dataset.step;setQty(id,d?(cart[id]||0)+d:0);
+if(location.hash==='#cart'){const f=document.getElementById('order');app.innerHTML=pages.cart();if(f)document.getElementById('order')?.replaceWith(f)}else w.innerHTML=ctl(id)}
 if(c){cat=c.dataset.cat;document.querySelectorAll('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',b===c));list()}});
-document.addEventListener('change',e=>{if(e.target.id==='sort'){sort=+e.target.value||'';list()}
-if(e.target.dataset.qty){setQty(e.target.dataset.qty,Math.floor(+e.target.value));render()}});
+document.addEventListener('change',e=>{if(e.target.id==='sort'){sort=+e.target.value||'';list()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='order')return;e.preventDefault();const f=new FormData(e.target);
 const msg=[f.get('bulk')?'DONIX bulk quotation request':'DONIX order',...lines().map(({p,n})=>`${n} x ${p.name} = ${money(p.price*n)}`),'Total: '+money(total()),'Name: '+f.get('who'),'Location: '+f.get('where'),f.get('ref')?'Payment ref: '+f.get('ref'):''].filter(Boolean).join('\n');
+window.open(`https://wa.me/${f.get('to')}?text=${encodeURIComponent(msg)}`,'_blank','noopener')});
+function render(){show();if(location.hash==='#store'){document.getElementById('sort').value=sort;list()}badge()}
+q.oninput=()=>{term=q.value.trim();if(location.hash!=='#store'){const v=q.value;location.hash='store';setTimeout(()=>{q.value=v;term=v.trim();list()})}else list()};
+addEventListener('hashchange',()=>{term='';if(location.hash==='#store'){document.getElementById('sort').value=sort;list()}badge()});
+D.store[2]='Open';CATALOGUE=PRODUCTS;render();
+if(SUPABASE_URL)fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,price,category,image_url&active=eq.true',{headers:{apikey:SUPABASE_ANON_KEY}}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d.length){PRODUCTS=CATALOGUE=d;render()}}).catch(()=>{});t('who'),'Location: '+f.get('where'),f.get('ref')?'Payment ref: '+f.get('ref'):''].filter(Boolean).join('\n');
 window.open(`https://wa.me/${f.get('to')}?text=${encodeURIComponent(msg)}`,'_blank','noopener')});
 function render(){show();if(location.hash==='#store'){document.getElementById('sort').value=sort;list()}badge()}
 q.oninput=()=>{term=q.value.trim();if(location.hash!=='#store'){const v=q.value;location.hash='store';setTimeout(()=>{q.value=v;term=v.trim();list()})}else list()};
