@@ -1,10 +1,28 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>DONIX Admin</title>
-<style>body{font:14px system-ui,sans-serif;background:#f6f7f9;color:#0d172b;max-width:960px;margin:auto;padding:16px}
-input,select,button{font:inherit;padding:7px 9px;border:1px solid #cdd3de;border-radius:6px;max-width:100%}button{background:#0d172b;color:#fff;cursor:pointer}
-.card{background:#fff;border:1px solid #dfe3ea;border-radius:10px;padding:12px;margin:10px 0}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}[hidden]{display:none!important}</style></head><body>
-<h1>DONIX Admin</h1><p id="msg" role="status"></p>
-<form id="login" class="row"><input name="email" type="email" required placeholder="Email"><input name="password" type="password" required placeholder="Password"><button>Sign in</button></form>
-<main id="panel" hidden><div class="row"><button id="tOrders">Orders</button><button id="tProducts">Products</button><button id="out">Sign out</button></div><div id="view"></div></main>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}body{font:14px Outfit,system-ui,sans-serif;background:#f6f7f9;color:#0d172b}
+header{position:relative;background:#1c1e22 url(assets/admin/banner.jpg) center top/auto 240px no-repeat;color:#fff;height:295px}
+.hi{position:absolute;left:28px;top:20px;font-size:32px;line-height:1.2}.hi small{display:block;font-size:12px;opacity:.7}.hi em{display:block;font:44px 'Great Vibes',cursive}
+.who{position:absolute;right:24px;bottom:68px;background:#ffffff18;border:1px solid #ffffff30;border-radius:30px;padding:8px 18px}
+nav{position:absolute;bottom:0;left:16px;right:0;display:flex;gap:4px;overflow-x:auto}nav button{background:none;border:0;color:#d5ddeb;padding:13px 16px;border-radius:12px 12px 0 0;white-space:nowrap}nav [aria-current]{background:#f6f7f9;color:#0d172b;font-weight:600}
+button,input,select{font:inherit;cursor:pointer}input,select{padding:9px 12px;border:1px solid #d6dbe4;border-radius:10px;background:#fff;max-width:100%}
+.primary{background:#1765e8;color:#fff;border:0;border-radius:10px;padding:10px 18px}
+.panel{background:#fff;border:1px solid #e3e6ed;border-radius:18px;margin:18px;padding:20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.pills{display:flex;flex-wrap:wrap;gap:4px;background:#f3f4f7;border-radius:24px;padding:4px}.pills button{border:0;background:none;padding:8px 14px;border-radius:20px}.pills [aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 4px #0002}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e3e6ed;border-radius:14px;padding:12px;text-align:left}button.card:hover{border-color:#1765e8;box-shadow:0 0 0 1px #1765e8}
+.card img{width:100%;height:110px;object-fit:contain;margin-bottom:8px}.price{color:#d91430;font-size:18px;font-weight:600;display:block}.card small{color:#5b657a}.big{font-size:30px;display:block}
+dialog{margin:auto;border:0;border-radius:16px;padding:20px;width:min(420px,94vw)}dialog form{display:grid;gap:8px}
+#login{display:grid;gap:10px;max-width:320px;margin:24px auto}#msg{text-align:center;padding:8px}
+@media(max-width:800px){header{background-size:100% auto;background-position:center 110px}.who{display:none}}
+</style></head><body>
+<header><div class="hi"><small id="date"></small><span id="greet"></span><em>Donix Admin.</em></div><div class="who" id="who" hidden><small>Operator</small><br><b>Donix Admin</b> · <button class="primary" id="out">Sign out</button></div><nav id="nav" hidden></nav></header>
+<p id="msg" role="status"></p>
+<form id="login"><input name="email" type="email" required placeholder="Email"><input name="password" type="password" required placeholder="Password"><button class="primary">Sign in</button></form>
+<main id="view" class="panel" hidden></main>
+<dialog id="box"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script><script src="admin.js"></script></body></html>
